@@ -432,7 +432,7 @@ impl super::Device {
         if let Some((cache, hash)) = &disk_key {
             let bytes = cache.shaders.lock().get(hash).cloned();
             if let Some(bytes) = bytes {
-                return Ok(super::CompiledShader::Precompiled(bytes.to_vec()));
+                return Ok(bytes.as_ref().into());
             }
         }
 
